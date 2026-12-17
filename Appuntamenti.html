@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Gestione Appuntamenti</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <meta name="theme-color" content="#2c3e50">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="manifest" href="manifest.json">
+
+  <script type="module" crossorigin src="/bsk-tst-2026/assets/appuntamenti-o-w69EJM.js"></script>
+  <link rel="modulepreload" crossorigin href="/bsk-tst-2026/assets/modulepreload-polyfill-C-OPdZ1s.js">
+  <link rel="modulepreload" crossorigin href="/bsk-tst-2026/assets/myTeamConfig-01i7JKP8.js">
+  <link rel="stylesheet" crossorigin href="/bsk-tst-2026/assets/appuntamenti-BITXG6C2.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="app-header">
+        <a href="index.html" class="home-btn" aria-label="Home"><i class="fas fa-home"></i></a>
+        <h1>Gestione Appuntamenti</h1>
+    </header>
+
+    <!-- TOOLBAR -->
+    <div class="app-toolbar">
+        <button id="btn-new" class="tb-btn tb-new" type="button">
+            <i class="fas fa-plus"></i> New
+        </button>
+        <button id="btn-modify" class="tb-btn tb-modify" type="button" disabled>
+            <i class="fas fa-edit"></i> Modify
+        </button>
+        <button id="btn-delete" class="tb-btn tb-delete" type="button" disabled>
+            <i class="fas fa-trash-alt"></i> Delete
+        </button>
+        <button id="btn-refresh" class="tb-btn tb-icon" type="button" title="Ricarica dal foglio" aria-label="Ricarica">
+            <i class="fas fa-sync-alt"></i>
+        </button>
+    </div>
+    <div id="app-count" class="app-count"></div>
+
+    <!-- LISTA APPUNTAMENTI -->
+    <div id="app-table-wrap" class="app-table-wrap">
+        <table id="app-table" class="app-table">
+            <thead>
+                <tr>
+                    <th class="col-data">Data</th>
+                    <th>Orario</th>
+                    <th>Tipo</th>
+                    <th>Luogo</th>
+                    <th>Note</th>
+                    <th>Owner</th>
+                    <th>Note2</th>
+                    <th>Esclusioni</th>
+                </tr>
+            </thead>
+            <tbody id="app-tbody"></tbody>
+        </table>
+        <div id="app-empty" class="app-empty hidden"></div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="app-footer">
+        <button id="btn-close" class="popup-btn" type="button">Chiudi</button>
+    </div>
+
+    <!-- CARD DI DETTAGLIO (inserimento / modifica) -->
+    <div id="card-overlay" class="card-overlay hidden">
+        <div class="popup-content" role="dialog" aria-modal="true" aria-labelledby="card-title">
+            <h3 id="card-title">Nuovo appuntamento</h3>
+
+            <div class="fld fld-inline">
+                <label class="lbl" for="f-data">Data</label>
+                <div class="fld-ctrl">
+                    <input type="date" id="f-data">
+                    <div id="hint-data" class="hint warn"></div>
+                </div>
+            </div>
+
+            <div class="fld-row fld-row-inline">
+                <div class="fld fld-inline" style="flex: 1.6; margin-bottom: 0;">
+                    <label class="lbl" for="f-tipo">Tipo</label>
+                    <select id="f-tipo"></select>
+                </div>
+                <div class="fld fld-chk">
+                    <label class="chk"><input type="checkbox" id="f-ricorrente"> Ricorrente</label>
+                </div>
+            </div>
+            <div id="hint-tipo" class="hint">Se ricorrente, l'evento si ripete ogni settimana nello stesso giorno della data indicata.</div>
+
+            <!-- SEZIONE ESCLUSIONI (visibile solo se ricorrente) -->
+            <div id="esclusioni-section" class="esclusioni-box hidden">
+                <div class="esclusioni-title"><i class="fas fa-calendar-times"></i> Esclusioni (sett. prec / corr / succ)</div>
+                <div id="esclusioni-weeks" class="esclusioni-weeks"></div>
+                <div class="fld" style="margin-top: 0.8rem; margin-bottom: 0;">
+                    <label class="lbl" for="f-esclusioni">Date escluse (gg/mm/aaaa, separate da virgola)</label>
+                    <input type="text" id="f-esclusioni" placeholder="es. 25/12/2026, 01/01/2027" autocomplete="off">
+                    <div id="hint-esclusioni" class="hint">Puoi usare i pulsanti sopra o inserire/modificare le date manualmente.</div>
+                </div>
+            </div>
+
+            <div class="fld-row" style="margin-top: 1.0rem;">
+                <div class="fld">
+                    <label class="lbl" for="f-ora-inizio">Ora inizio</label>
+                    <input type="time" id="f-ora-inizio" step="300">
+                    <div id="hint-ora-inizio" class="hint warn"></div>
+                </div>
+                <div class="fld">
+                    <label class="lbl" for="f-ora-fine">Ora fine</label>
+                    <input type="time" id="f-ora-fine" step="300">
+                    <div id="hint-ora-fine" class="hint warn"></div>
+                </div>
+            </div>
+
+            <div class="fld fld-inline">
+                <label class="lbl" for="f-luogo">Luogo</label>
+                <input type="text" id="f-luogo" maxlength="200" autocomplete="off">
+            </div>
+
+            <div class="fld">
+                <label class="lbl" for="f-note">Note</label>
+                <textarea id="f-note" rows="2"></textarea>
+            </div>
+
+            <div class="fld fld-inline">
+                <label class="lbl" for="f-owner">Owner</label>
+                <div class="fld-ctrl">
+                    <input type="text" id="f-owner" maxlength="200" autocomplete="off">
+                    <div class="hint">Numeri di maglia separati da virgola (es. 7, 10, 15). Vuoto = visibile a tutti.</div>
+                </div>
+            </div>
+
+            <div class="fld">
+                <label class="lbl" for="f-note2">Note2</label>
+                <textarea id="f-note2" rows="2"></textarea>
+            </div>
+
+            <div id="card-error" class="card-error hidden"></div>
+
+            <div class="card-actions">
+                <button id="card-ok" class="tb-btn tb-confirm" type="button"><i class="fas fa-check"></i> Conferma</button>
+                <button id="card-cancel" class="tb-btn tb-cancel" type="button"><i class="fas fa-times"></i> Annulla</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- OVERLAY OPERAZIONE IN CORSO -->
+    <div id="busy-overlay" class="busy-overlay hidden">
+        <div class="busy-box"><i class="fas fa-spinner spinning"></i> <span id="busy-text">Attendere...</span></div>
+    </div>
+
+    <!-- MESSAGGI -->
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+</body>
+</html>
