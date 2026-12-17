@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>My Basket App</title>
+    <title>My Basket App</title>
 
     <meta name="theme-color" content="#2c3e50">
     <link rel="icon" type="image/png" href="icon-192.png">
@@ -19,13 +19,13 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <script type="module" crossorigin src="/bsk-tst-2026/assets/main-DbtO1IFE.js"></script>
-  <link rel="modulepreload" crossorigin href="/bsk-tst-2026/assets/modulepreload-polyfill-BwElXv2F.js">
-  <link rel="modulepreload" crossorigin href="/bsk-tst-2026/assets/U14_FN-CODU1Rvd.js">
-  <link rel="modulepreload" crossorigin href="/bsk-tst-2026/assets/myTeamConfig-Dm2d1ijR.js">
-  <link rel="modulepreload" crossorigin href="/bsk-tst-2026/assets/main-Da4GjrIQ.js">
+  <script type="module" crossorigin src="/bsk-tst-2026/assets/main-DHufB3Cf.js"></script>
+  <link rel="modulepreload" crossorigin href="/bsk-tst-2026/assets/modulepreload-polyfill-DMpW98-x.js">
+  <link rel="modulepreload" crossorigin href="/bsk-tst-2026/assets/U14_FN-BzDdgL93.js">
+  <link rel="modulepreload" crossorigin href="/bsk-tst-2026/assets/myTeamConfig-LYOINR3m.js">
+  <link rel="modulepreload" crossorigin href="/bsk-tst-2026/assets/main-X49F9DsJ.js">
   <link rel="stylesheet" crossorigin href="/bsk-tst-2026/assets/main-DbZ7AZpq.css">
-  <link rel="stylesheet" crossorigin href="/bsk-tst-2026/assets/main-CwAR3ZuZ.css">
+  <link rel="stylesheet" crossorigin href="/bsk-tst-2026/assets/main-ElFMzmFl.css">
 </head>
 
 <body>
@@ -391,7 +391,7 @@
                 </label>
                 <label class="switch" style="width: 44px; height: 22px; position: relative; display: inline-block; margin: 0;">
                     <input type="checkbox" id="xmas-mode-toggle" onchange="window.toggleXmasMode(this.checked)">
-                    <span class="slider"></span>
+                    <!-- <span class="slider"></span> -->
                 </label>
             </div>
 
@@ -468,6 +468,14 @@
 
             <!-- Contenitore icone/pulsanti Admin -->
             <div id="training-admin-buttons" style="display: flex; justify-content: center; gap: 2rem; margin-bottom: 1rem;">
+                <!-- Bottone 0: Edita DB -->
+                <div style="display: flex; flex-direction: column; align-items: center; ">
+                    <div id="edit-appuntamenti-container" class="training-icon-btn">
+                        <i id="edit-appuntamenti-icon" class="fas fa-basketball-ball"></i>
+                    </div>
+                    <span style="font-size: 1.2rem; font-weight: bold; color: #ccc;">Edita Appuntamenti</span>
+                </div>
+
                 <!-- Bottone 1: Aggiorna da DB -->
                 <div style="display: flex; flex-direction: column; align-items: center; ">
                     <div id="training-icon-container" class="training-icon-btn">
